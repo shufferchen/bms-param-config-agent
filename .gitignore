@@ -1,0 +1,43 @@
+# 工程与缓存
+*.epro
+*.epro2
+*.eprj
+*.eprj2/
+*.eprj3/
+*.esch2
+*.epcb2
+*.epan2
+*.elib
+*.lib
+IMAGE/
+
+# 公司私有数据（严禁提交）
+private/
+customer/
+*_customer.*
+*_real.*
+config.local.*
+
+# 运行时产物
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# 密钥与凭证
+.env
+.env.*
+*.key
+*.pem
+token*
+credential*
+
+# 编辑器缓存
+.vscode/
+.idea/
+.DS_Store
+*.log
