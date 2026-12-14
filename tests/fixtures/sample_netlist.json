@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "uuid-u1": {
+      "props": {
+        "Designator": "U1",
+        "Value": "SAMPLE_AFE",
+        "Manufacturer Part": "AFE-TEST",
+        "Datasheet": "https://example.com/afe.pdf",
+        "FootprintName": "TSSOP-20"
+      },
+      "pinInfoMap": {
+        "1": {"name": "VC0", "number": "1", "net": "CELL0"},
+        "2": {"name": "VC1", "number": "2", "net": "CELL1"},
+        "3": {"name": "GND", "number": "3", "net": "GND"}
+      }
+    },
+    "uuid-r1": {
+      "props": {
+        "Designator": "R1",
+        "Value": "0.001R",
+        "Manufacturer Part": "",
+        "Datasheet": "",
+        "FootprintName": "R2512"
+      },
+      "pinInfoMap": {
+        "1": {"name": "1", "number": "1", "net": "SENSE_N"},
+        "2": {"name": "2", "number": "2", "net": "GND"}
+      }
+    },
+    "uuid-u2": {
+      "props": {
+        "Designator": "U2",
+        "Value": "MCU_SAMPLE",
+        "Manufacturer Part": "MCU-TEST",
+        "Datasheet": "https://example.com/mcu.pdf",
+        "FootprintName": "LQFP-48"
+      },
+      "pinInfoMap": {
+        "10": {"name": "ADC0", "number": "10", "net": "SENSE_N"},
+        "11": {"name": "I2C_SCL", "number": "11", "net": "I2C_SCL"}
+      }
+    }
+  }
+}
