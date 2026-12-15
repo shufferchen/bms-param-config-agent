@@ -4,9 +4,9 @@
     "uuid-u1": {
       "props": {
         "Designator": "U1",
-        "Value": "SAMPLE_AFE",
-        "Manufacturer Part": "AFE-TEST",
-        "Datasheet": "https://example.com/afe.pdf",
+        "Value": "BQ76940",
+        "Manufacturer Part": "BQ76940",
+        "Datasheet": "https://example.com/bq76940.pdf",
         "FootprintName": "TSSOP-20"
       },
       "pinInfoMap": {
@@ -31,9 +31,9 @@
     "uuid-u2": {
       "props": {
         "Designator": "U2",
-        "Value": "MCU_SAMPLE",
-        "Manufacturer Part": "MCU-TEST",
-        "Datasheet": "https://example.com/mcu.pdf",
+        "Value": "STM32F103",
+        "Manufacturer Part": "STM32F103C8T6",
+        "Datasheet": "https://example.com/stm32f103.pdf",
         "FootprintName": "LQFP-48"
       },
       "pinInfoMap": {
