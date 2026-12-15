@@ -60,8 +60,21 @@ NMC_THRESHOLDS = ChemistryThresholds(
 )
 
 
+# 别名映射：用户确认"B-3.7V 三元锂"即 NMC。
+# 标称电压 3600mV 属 NMC；表中 3700mV 对应 LCO（钴酸锂），不是本赛事所用体系。
+ALIASES = {
+    "B-3.7V": "NMC",
+    "B37": "NMC",
+}
+
+
 def get_thresholds(code: str = "NMC") -> ChemistryThresholds:
-    """按代码名返回阈值；公开模块目前仅提供 NMC。"""
-    if code.upper() == "NMC":
+    """按代码名返回阈值；公开模块目前仅提供 NMC。
+
+    支持别名 B-3.7V，由用户确认指向 NMC（三元锂）。
+    """
+    normalized = code.upper().replace(" ", "")
+    normalized = ALIASES.get(normalized, normalized)
+    if normalized == "NMC":
         return NMC_THRESHOLDS
     raise ValueError(f"公开模块不支持的化学体系: {code}")

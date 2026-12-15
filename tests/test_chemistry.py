@@ -24,6 +24,11 @@ class ChemistryTest(unittest.TestCase):
     def test_get_thresholds_case_insensitive(self) -> None:
         self.assertEqual(get_thresholds("nmc"), NMC_THRESHOLDS)
 
+    def test_b37_alias_maps_to_nmc(self) -> None:
+        self.assertEqual(get_thresholds("B-3.7V"), NMC_THRESHOLDS)
+        self.assertEqual(get_thresholds("B37"), NMC_THRESHOLDS)
+        self.assertEqual(get_thresholds("b-3.7v"), NMC_THRESHOLDS)
+
     def test_unsupported_code_raises(self) -> None:
         with self.assertRaises(ValueError):
             get_thresholds("LFP")
