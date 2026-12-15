@@ -117,3 +117,26 @@ def compute_protection(
         value, source = rule.apply(spec)
         results.append(ProtectionValue(rule.name, value, _unit_for(rule.name), source))
     return results
+
+
+def compute_chemistry_protection(code: str = "NMC") -> list[ProtectionValue]:
+    """按化学体系阈值模型生成保护参数。
+
+    与 compute_protection 的区别：本函数直接采用化学模型的阈值，
+    包括过充/过放恢复点、温度保护与均衡启动点，来源可追溯到模型表。
+    """
+    from .chemistry import get_thresholds
+
+    model = get_thresholds(code)
+    source = f"化学体系阈值模型 {model.code}（{model.name}）"
+    return [
+        ProtectionValue("over_voltage", model.ov / 1000, "V", f"{source}：OV {model.ov}mV"),
+        ProtectionValue("over_voltage_release", model.ov_release / 1000, "V", f"{source}：OV恢复 {model.ov_release}mV"),
+        ProtectionValue("under_voltage", model.uv / 1000, "V", f"{source}：UV {model.uv}mV"),
+        ProtectionValue("under_voltage_release", model.uv_release / 1000, "V", f"{source}：UV恢复 {model.uv_release}mV"),
+        ProtectionValue("charge_over_temp", float(model.otc), "°C", f"{source}：OTC {model.otc}°C"),
+        ProtectionValue("discharge_over_temp", float(model.otd), "°C", f"{source}：OTD {model.otd}°C"),
+        ProtectionValue("charge_under_temp", float(model.utc), "°C", f"{source}：UTC {model.utc}°C"),
+        ProtectionValue("discharge_under_temp", float(model.utd), "°C", f"{source}：UTD {model.utd}°C"),
+        ProtectionValue("balance_start", model.balance_start / 1000, "V", f"{source}：均衡启动 {model.balance_start}mV"),
+    ]
