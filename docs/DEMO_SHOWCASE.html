@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMS 参数配置 AI 助手 · 效果展示</title>
+<style>
+  :root {
+    --ink: #1a2230;
+    --sub: #5b6879;
+    --line: #dde4ed;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --accent: #1f6feb;
+    --accent-soft: #e8f1ff;
+    --ok: #1a7f54;
+    --ok-soft: #e6f5ee;
+    --warn: #9a6700;
+    --warn-soft: #fff6e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 32px 56px; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 26px; font-weight: 700; margin: 0 0 8px; }
+  .subtitle { font-size: 15px; color: var(--sub); margin: 0 0 14px; }
+  .tag { display: inline-block; font-size: 13px; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 6px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 32px 0 14px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; position: relative; }
+  .step .num { font-size: 12px; color: var(--accent); font-weight: 600; }
+  .step .title { font-size: 14px; font-weight: 600; margin: 6px 0 4px; }
+  .step .desc { font-size: 12px; color: var(--sub); }
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .case { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .case-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .case-name { font-size: 16px; font-weight: 600; }
+  .badge { font-size: 12px; color: var(--ok); background: var(--ok-soft); padding: 3px 10px; border-radius: 5px; }
+  .case ul { list-style: none; padding: 0; margin: 0; font-size: 13px; color: var(--sub); }
+  .case li { padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .case li:last-child { border-bottom: none; }
+  .sample { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 13px; }
+  .sample .label { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+  .quote { color: var(--ink); line-height: 1.8; border-left: 3px solid var(--accent); padding-left: 14px; }
+  .insight { background: var(--warn-soft); border: 1px solid #f0dfb8; border-radius: 10px; padding: 18px 20px; font-size: 13px; }
+  .insight .label { font-size: 12px; color: var(--warn); font-weight: 600; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  th { background: #eef2f7; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--sub); }
+  footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>BMS 参数配置 AI 助手</h1>
+    <p class="subtitle">基于原理图网表的保护阈值与均衡策略生成 · AI Agent 赛道</p>
+    <span class="tag">#嘉立创EDA AI生态热身赛</span>
+  </header>
+
+  <h2>工作流程</h2>
+  <div class="flow">
+    <div class="step"><div class="num">01</div><div class="title">网表解析</div><div class="desc">读取 EDA 原理图网表，提取器件与引脚连接</div></div>
+    <div class="step"><div class="num">02</div><div class="title">器件识别</div><div class="desc">识别采样电阻、模拟前端与微控制器</div></div>
+    <div class="step"><div class="num">03</div><div class="title">参数计算</div><div class="desc">按化学体系生成带来源标注的保护阈值</div></div>
+    <div class="step"><div class="num">04</div><div class="title">AI 解释</div><div class="desc">由大模型生成逐项验证依据，不产生数值</div></div>
+  </div>
+
+  <h2>实测案例</h2>
+  <div class="cases">
+    <div class="case">
+      <div class="case-head"><span class="case-name">13 串 · 三元锂 NMC</span><span class="badge">通过</span></div>
+      <ul>
+        <li>模型厂商：DeepSeek</li>
+        <li>实测版本：deepseek-flash</li>
+        <li>参数条目：9 项</li>
+        <li>输出长度：3297 字符</li>
+        <li>记录：deepseek_nmc13.json</li>
+      </ul>
+    </div>
+    <div class="case">
+      <div class="case-head"><span class="case-name">3 串 · 钴酸锂 LCO</span><span class="badge">通过</span></div>
+      <ul>
+        <li>模型厂商：DeepSeek</li>
+        <li>实测版本：deepseek-flash</li>
+        <li>参数条目：9 项</li>
+        <li>输出长度：2748 字符</li>
+        <li>完整阈值存于本地私有目录</li>
+      </ul>
+    </div>
+    <div class="case">
+      <div class="case-head"><span class="case-name">16 串 · 钛酸锂 LTO</span><span class="badge">通过</span></div>
+      <ul>
+        <li>模型厂商：DeepSeek</li>
+        <li>实测版本：deepseek-flash</li>
+        <li>参数条目：9 项</li>
+        <li>输出长度：3568 字符</li>
+        <li>完整阈值存于本地私有目录</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>模型输出样例</h2>
+  <div class="sample">
+    <div class="label">13 串 NMC · 公开预览片段（原文引用）</div>
+    <div class="quote">以下按给定参数逐项说明用途与验证方法。所有数值仅引用所给配置，不补充未给出的阈值。过充保护 4.25V 触发、4.1V 解除，形成 150mV 恢复回差，用于避免临界点反复触发。</div>
+  </div>
+
+  <h2>模型分析能力观察</h2>
+  <div class="insight">
+    <div class="label">脱敏描述 · 不含具体阈值数值</div>
+    在钛酸锂案例中，模型主动指出均衡启动阈值与过压恢复阈值出现重合，因此需要用实测确认两者在采样误差范围内不会互相误触发。这一结论来自模型对输入参数的交叉比对，而非模板复读。该观察仅代表模型输出内容，实际工程结论仍需以采样链路实测为准。
+  </div>
+
+  <h2>验证覆盖</h2>
+  <table>
+    <tr><th>项目</th><th>结果</th></tr>
+    <tr><td>单元测试</td><td>33 项全部通过</td></tr>
+    <tr><td>真实 API 调用案例</td><td>3 个案例全部返回预期结构</td></tr>
+    <tr><td>数值来源</td><td>全部来自本地计算，模型只生成解释文本</td></tr>
+    <tr><td>密钥处理</td><td>只从环境变量读取，不写入代码与仓库</td></tr>
+  </table>
+
+  <footer>
+    <p>数据来源（MLA）：Chen, S. "deepseek_nmc13.json." <i>bms-param-config-agent</i>, 16 Dec. 2026.</p>
+    <p>Chen, S. "TEST_REPORT.md." <i>bms-param-config-agent</i>, 16 Dec. 2026.</p>
+    <p>说明：本页为公开演示版本，钴酸锂与钛酸锂的具体阈值与完整模型输出不在公开范围内。</p>
+  </footer>
+
+</div>
+</body>
+</html>
