@@ -1,0 +1,13 @@
+{
+  "vendor": "DeepSeek",
+  "model": "deepseek-chat",
+  "version": "deepseek-flash",
+  "test_case": "3串 钴酸锂（LCO）保护参数验证依据生成",
+  "expected": "输出包含每项参数的验证方法，且不编造未给出的数值",
+  "command": "从本地私有阈值表加载 LCO，调用 DeepSeekClient.from_env() 生成验证依据",
+  "result": "ok",
+  "parameter_count": 9,
+  "reply_length": 2748,
+  "note": "完整参数与模型输出存于本地私有目录，不随公开仓库发布",
+  "recorded_at": "2026-12-16T01:49:00Z"
+}
