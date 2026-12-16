@@ -119,15 +119,21 @@ def compute_protection(
     return results
 
 
-def compute_chemistry_protection(code: str = "NMC") -> list[ProtectionValue]:
+def compute_chemistry_protection(
+    code: str = "NMC",
+    model: "ChemistryThresholds | None" = None,
+) -> list[ProtectionValue]:
     """按化学体系阈值模型生成保护参数。
 
     与 compute_protection 的区别：本函数直接采用化学模型的阈值，
     包括过充/过放恢复点、温度保护与均衡启动点，来源可追溯到模型表。
-    """
-    from .chemistry import get_thresholds
 
-    model = get_thresholds(code)
+    model 参数允许传入从私有表加载的阈值；为 None 时才使用内置 NMC。
+    """
+    from .chemistry import ChemistryThresholds, get_thresholds
+
+    if model is None:
+        model = get_thresholds(code)
     source = f"化学体系阈值模型 {model.code}（{model.name}）"
     return [
         ProtectionValue("over_voltage", model.ov / 1000, "V", f"{source}：OV {model.ov}mV"),

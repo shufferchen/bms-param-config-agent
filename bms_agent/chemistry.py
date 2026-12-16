@@ -1,7 +1,8 @@
 """化学体系保护阈值模型。
 
 公开范围仅包含赛事使用的 NMC（三元锂）一行。完整多体系表属于私有资产，
-不随本仓库公开。阈值单位：电压 mV，温度摄氏度。
+不随本仓库公开；其它体系通过运行时读取本地私有 JSON 加载，数值不写入公开代码。
+阈值单位：电压 mV，温度摄氏度。
 
 字段含义：
 - ov / ov_release：过充保护点 / 过充解除点
@@ -68,8 +69,23 @@ ALIASES = {
 }
 
 
+# 公开的化学体系中文名映射（仅名称，不含阈值数值）
+_DISPLAY_NAMES = {
+    "LCO": "钴酸锂",
+    "NMC": "三元锂",
+    "LFP": "磷酸铁锂",
+    "HVLi": "高压锂",
+    "LTO": "钛酸锂",
+    "SuperCap": "超级电容",
+    "LiSOCl2": "锂亚硫酰氯",
+    "NaIon": "钠离子",
+    "PbA": "铅酸",
+    "NiMH": "镍氢",
+}
+
+
 def get_thresholds(code: str = "NMC") -> ChemistryThresholds:
-    """按代码名返回阈值；公开模块目前仅提供 NMC。
+    """按代码名返回阈值；公开模块仅内置 NMC。
 
     支持别名 B-3.7V，由用户确认指向 NMC（三元锂）。
     """
@@ -77,4 +93,46 @@ def get_thresholds(code: str = "NMC") -> ChemistryThresholds:
     normalized = ALIASES.get(normalized, normalized)
     if normalized == "NMC":
         return NMC_THRESHOLDS
-    raise ValueError(f"公开模块不支持的化学体系: {code}")
+    raise ValueError(f"公开模块未内置该体系，请使用 load_private_thresholds: {code}")
+
+
+def load_private_thresholds(
+    code: str,
+    path: str = "private/chemistry_full.json",
+) -> ChemistryThresholds:
+    """从本地私有表加载阈值；数值不写入公开代码，也不进公开仓库。
+
+    path 为相对仓库根目录的路径。私有表缺失时抛出 FileNotFoundError，
+    调用方应明确处理，不得用猜测值替代。
+    """
+    import json
+    from pathlib import Path
+
+    table_path = Path(path)
+    if not table_path.is_file():
+        raise FileNotFoundError(f"私有阈值表不存在: {table_path}")
+
+    with table_path.open("r", encoding="utf-8") as handle:
+        data = json.load(handle)
+
+    normalized = code.upper().replace(" ", "")
+    normalized = ALIASES.get(normalized, normalized)
+    for row in data.get("models", []):
+        if str(row.get("code", "")).upper() == normalized:
+            return ChemistryThresholds(
+                code=str(row["code"]),
+                name=_DISPLAY_NAMES.get(row["code"], str(row["code"])),
+                nominal_mv=int(row["nominal_mv"]),
+                full_mv=int(row["full_mv"]),
+                discharge_end_mv=int(row["discharge_end_mv"]),
+                ov=int(row["ov"]),
+                ov_release=int(row["ov_release"]),
+                uv=int(row["uv"]),
+                uv_release=int(row["uv_release"]),
+                otc=int(row["otc"]),
+                otd=int(row["otd"]),
+                utc=int(row["utc"]),
+                utd=int(row["utd"]),
+                balance_start=int(row["balance_start"]),
+            )
+    raise ValueError(f"私有阈值表中未找到该体系: {code}")

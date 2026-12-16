@@ -16,9 +16,16 @@ SYSTEM_PROMPT = (
 )
 
 
-def build_user_prompt(values: list[ProtectionValue], cells: int) -> str:
+def build_user_prompt(
+    values: list[ProtectionValue],
+    cells: int,
+    model: "ChemistryThresholds | None" = None,
+) -> str:
     """构造模型输入，只包含参数值与来源，不含私有推导逻辑。"""
-    lines = [f"电池包为 {cells} 串三元锂（NMC）。保护参数如下："]
+    from .chemistry import ChemistryThresholds, NMC_THRESHOLDS
+
+    active = model or NMC_THRESHOLDS
+    lines = [f"电池包为 {cells} 串{active.name}（{active.code}）。保护参数如下："]
     for item in values:
         lines.append(f"- {item.name}: {item.value} {item.unit}（来源：{item.source}）")
     lines.append("请逐项说明验证方法，并指出哪些参数需要结合采样链路实测复核。")
@@ -29,13 +36,17 @@ def generate_explanation(
     client: LLMClient,
     cells: int,
     code: str = "NMC",
+    model: "ChemistryThresholds | None" = None,
 ) -> tuple[str, str, list[ProtectionValue]]:
     """生成验证依据说明。
 
     返回 (模型文本, 模型版本, 参数列表)。参数由本地模型计算，模型只做解释。
+    model 允许传入从私有表加载的阈值，用于非内置化学体系。
     """
-    values = compute_chemistry_protection(code)
-    prompt = build_user_prompt(values, cells)
+    from .chemistry import ChemistryThresholds
+
+    values = compute_chemistry_protection(code, model=model)
+    prompt = build_user_prompt(values, cells, model=model)
     reply, version = client.complete(SYSTEM_PROMPT, prompt)
     return reply, version, values
 
