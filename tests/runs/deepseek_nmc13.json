@@ -1,0 +1,23 @@
+{
+  "vendor": "DeepSeek",
+  "model": "deepseek-chat",
+  "version": "deepseek-flash",
+  "test_case": "13串 NMC 保护参数验证依据生成",
+  "expected": "输出包含每项参数的验证方法，且不编造未给出的数值",
+  "command": "python -c \"from bms_agent.llm import DeepSeekClient; from bms_agent.explain import generate_explanation; generate_explanation(DeepSeekClient.from_env(), 13)\"",
+  "parameters": [
+    {"name": "over_voltage", "value": 4.25, "unit": "V"},
+    {"name": "over_voltage_release", "value": 4.1, "unit": "V"},
+    {"name": "under_voltage", "value": 3.0, "unit": "V"},
+    {"name": "under_voltage_release", "value": 3.2, "unit": "V"},
+    {"name": "charge_over_temp", "value": 50, "unit": "°C"},
+    {"name": "discharge_over_temp", "value": 60, "unit": "°C"},
+    {"name": "charge_under_temp", "value": 0, "unit": "°C"},
+    {"name": "discharge_under_temp", "value": -20, "unit": "°C"},
+    {"name": "balance_start", "value": 4.15, "unit": "V"}
+  ],
+  "result": "ok",
+  "reply_length": 3297,
+  "reply_preview": "以下按给定参数逐项说明用途与验证方法。所有数值仅引用所给配置，不补充未给出的阈值。过充保护 4.25V 触发、4.1V 解除，形成 150mV 恢复回差，用于避免临界点反复触发。",
+  "recorded_at": "2026-12-16T01:40:33Z"
+}
