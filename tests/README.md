@@ -6,15 +6,24 @@
 
 `#嘉立创EDA AI生态热身赛`
 
-## 模型运行记录模板
+## 模型运行记录
 
-每个案例须记录以下内容，满足赛事对模型可复现的要求：
+三个案例已完成真实 API 调用，记录位于 `runs/` 目录：
 
-- 模型厂商：DeepSeek
-- 模型名称与版本：（待填写实测版本）
-- 运行命令：（待填写）
-- 测试样例：本目录对应案例
-- 预期结果：见各案例的 expected.json
+- `runs/deepseek_nmc13.json`：13 串 NMC，实测版本 deepseek-flash，输出 3297 字符
+- `runs/deepseek_lco3.json`：3 串 LCO，实测版本 deepseek-flash，输出 2748 字符
+- `runs/deepseek_lto16.json`：16 串 LTO，实测版本 deepseek-flash，输出 3568 字符
+
+每份记录包含厂商、模型名称、实测版本、测试样例、预期结果、运行命令与结果状态。LCO/LTO 的具体阈值与完整输出不随公开仓库分发。
+
+复现命令：
+
+```bash
+python -m bms_agent --cells 13
+python -m bms_agent --cells 13 --explain
+```
+
+`--explain` 需要环境变量 `DEEPSEEK_API_KEY`；未设置时仅能输出本地计算的参数，不会触发 API 调用。
 
 ## 技术边界
 

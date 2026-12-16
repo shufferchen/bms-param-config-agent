@@ -42,8 +42,9 @@
 | `bms_agent/chemistry.py` | 化学体系阈值模型加载 | `tests/test_chemistry.py`、`tests/test_private_table.py` |
 | `bms_agent/llm.py` | DeepSeek 客户端 | `tests/test_llm.py` |
 | `bms_agent/explain.py` | 验证依据生成 | `tests/test_llm.py` |
+| `bms_agent/__main__.py` | 命令行入口 | `tests/test_cli.py` |
 
-单元测试共 33 项，全部通过。
+单元测试共 35 项，全部通过。复现命令为 `python -m unittest discover -s tests`。
 
 ## 5. 数据边界说明
 

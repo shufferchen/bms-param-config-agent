@@ -46,11 +46,25 @@ pip install -r requirements.txt
 
 ## 7. 使用方法
 
+输出 NMC 保护参数：
+
 ```bash
-python -m bms_agent --project <工程路径> --cells <串数> --output <输出文件>
+python -m bms_agent --cells 13
 ```
 
-各测试案例的具体运行命令与预期结果见 `tests/README.md`。
+调用 DeepSeek 生成验证依据（需设置环境变量 `DEEPSEEK_API_KEY`）：
+
+```bash
+python -m bms_agent --cells 13 --explain
+```
+
+非内置体系需指定本地私有阈值表，该文件不随仓库分发：
+
+```bash
+python -m bms_agent --cells 16 --chemistry LTO --private-table private/chemistry_full.json --explain
+```
+
+各测试案例的具体运行命令、实测版本与预期结果见 `tests/README.md`。
 
 ## 8. 技术边界与数据说明
 
