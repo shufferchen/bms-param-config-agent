@@ -49,6 +49,15 @@ def resolve_model(args: argparse.Namespace):
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    try:
+        return run(args)
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        # 报错只给原因，不输出调用栈；宁可停下，也不返回一个错误的结果。
+        print(f"错误: {exc}", file=sys.stderr)
+        return 2
+
+
+def run(args: argparse.Namespace) -> int:
     model = resolve_model(args)
     values = compute_chemistry_protection(args.chemistry, model=model)
 

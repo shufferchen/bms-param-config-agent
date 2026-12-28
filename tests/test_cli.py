@@ -25,6 +25,16 @@ class CommandLineTest(unittest.TestCase):
     def test_private_table_resolution(self) -> None:
         from pathlib import Path
 
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            bad = main([
+                "--cells", "16",
+                "--chemistry", "LTO",
+                "--private-table", "private/not_exist.json",
+            ])
+        self.assertEqual(bad, 2)
+        self.assertIn("私有阈值表不存在", err.getvalue())
+
         path = Path("private/chemistry_full.json")
         if not path.is_file():
             self.skipTest("私有阈值表不在公开仓库中")
