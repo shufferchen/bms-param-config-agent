@@ -44,7 +44,7 @@
 | `bms_agent/explain.py` | 验证依据生成 | `tests/test_llm.py` |
 | `bms_agent/__main__.py` | 命令行入口 | `tests/test_cli.py` |
 
-单元测试共 35 项，全部通过。复现命令为 `python -m unittest discover -s tests`。
+单元测试共 35 项，在本地全部通过；在没有私有表的公开仓库副本中运行同一命令，涉及私有表的 6 项自动跳过，其余 29 项全部通过。复现命令为 `python -m unittest discover -s tests`。
 
 ## 5. 数据边界说明
 

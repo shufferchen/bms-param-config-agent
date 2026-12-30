@@ -47,33 +47,31 @@ pip install -r requirements.txt
 
 ## 7. 使用方法
 
-输出 NMC 保护参数：
+三个可运行案例（NMC 13 串、LCO 3 串、LTO 16 串）全部使用公开文件即可复现，命令如下：
 
 ```bash
 python -m bms_agent --cells 13
+python -m bms_agent --cells 3 --chemistry LCO --threshold-table examples/public_sample_thresholds.json
+python -m bms_agent --cells 16 --chemistry LTO --threshold-table examples/public_sample_thresholds.json
 ```
 
-调用 DeepSeek 生成验证依据（需设置环境变量 `DEEPSEEK_API_KEY`）：
+其中 NMC 阈值内置于 `bms_agent/chemistry.py`，LCO 与 LTO 阈值来自仓库自带的公开示例表 `examples/public_sample_thresholds.json`。该表按公开电芯规格书的典型参数与常用保护设置整理，仅用于跑通流程，不是公司内部整定值，也不需要任何私有文件。
+
+追加 `--explain` 可调用 DeepSeek 生成验证依据，需设置环境变量 `DEEPSEEK_API_KEY`：
 
 ```bash
 python -m bms_agent --cells 13 --explain
 ```
 
-输出 LCO（3 串）与 LTO（16 串）参数，使用仓库自带的公开示例阈值表：
+若需接入自有阈值表，用 `--threshold-table` 指向自己的 JSON 文件，结构与 `examples/public_sample_thresholds.json` 中的 `models` 数组一致；文件不存在时命令直接报错并返回退出码 2，不使用猜测值替代。
 
-```bash
-python -m bms_agent --cells 3 --chemistry LCO --threshold-table examples/public_sample_thresholds.json
-python -m bms_agent --cells 16 --chemistry LTO --threshold-table examples/public_sample_thresholds.json
-```
-
-三个案例都可在不依赖任何私有文件的情况下复现。若需接入自有阈值表，用 `--threshold-table` 指向自己的 JSON 文件，结构与 `examples/public_sample_thresholds.json` 中的 `models` 数组一致；文件不存在时命令直接报错并返回退出码 2，不使用猜测值替代。
-
-各测试案例的具体运行命令、实测版本与预期结果见 `tests/README.md`。
+单元测试与端到端验证：`python -m unittest discover -s tests`（共 35 项；公开仓库无私有表时，涉及私有表的 6 项测试自动跳过，其余 29 项全部通过）。各案例的具体运行命令、实测版本与预期结果见 `tests/README.md`。
 
 ## 8. 技术边界与数据说明
 
 - 本项目开源的是 AI 助手工具本身，包括网表解析逻辑、模型调用逻辑与测试案例。
 - 测试案例使用构造的示例工程，不包含任何客户真实项目或公司内部参数经验值。
+- 公开示例阈值表 `examples/public_sample_thresholds.json` 替代私有数据供三个案例复现；公司内部完整多体系阈值表不随仓库分发，评委也无需私有文件即可核验全部案例。
 - README 与验收表只描述验证方法，不公开参数推导过程。
 - 参赛作品的知识产权归创作者所有；参赛者授权主办方免费使用作品图片、视频及资料用于赛事宣传与成果展示。
 
