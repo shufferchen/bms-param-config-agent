@@ -14,16 +14,17 @@
 - `runs/deepseek_lco3.json`：3 串 LCO，实测版本 deepseek-flash，输出 2748 字符
 - `runs/deepseek_lto16.json`：16 串 LTO，实测版本 deepseek-flash，输出 3568 字符
 
-每份记录包含厂商、模型名称、实测版本、测试样例、预期结果、运行命令与结果状态。LCO/LTO 的具体阈值与完整输出不随公开仓库分发。
+每份记录包含厂商、模型名称、实测版本、测试样例、预期结果、运行命令与结果状态。LCO/LTO 的公开复现使用示例阈值表，数值取自公开电芯规格典型值，与私有运行记录中的整定值不同。
 
-复现命令：
+三个案例的公开复现命令：
 
 ```bash
 python -m bms_agent --cells 13
-python -m bms_agent --cells 13 --explain
+python -m bms_agent --cells 3 --chemistry LCO --threshold-table examples/public_sample_thresholds.json
+python -m bms_agent --cells 16 --chemistry LTO --threshold-table examples/public_sample_thresholds.json
 ```
 
-`--explain` 需要环境变量 `DEEPSEEK_API_KEY`；未设置时仅能输出本地计算的参数，不会触发 API 调用。
+追加 `--explain` 可调用 DeepSeek 生成验证依据，该参数需要环境变量 `DEEPSEEK_API_KEY`；未设置时仅能输出本地计算的参数，不会触发 API 调用。`--threshold-table` 也支持指向本地私有 JSON 表，表不存在时直接报错并返回退出码 2。
 
 ## 技术边界
 

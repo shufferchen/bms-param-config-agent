@@ -27,7 +27,7 @@ BMS（电池管理系统）开发中，参数配置高度依赖工程师经验�
 - 助手源码
 - 中文 README 与目标验收表
 - 3 个可运行测试案例：三串、十三串、十六串 BMS 配置
-- 项目演示视频（2 分 45 秒，提交表单提供链接）
+- 项目演示视频（2 分 45 秒）：https://www.bilibili.com/video/BV1Cs2NzWEkA/
 - 测试方法：`python -m unittest discover -s tests`，共 35 项
 - 端到端验证：使用符合真实 BMS 拓扑的构造示例工程
 
@@ -59,11 +59,14 @@ python -m bms_agent --cells 13
 python -m bms_agent --cells 13 --explain
 ```
 
-非内置体系需指定本地私有阈值表，该文件不随仓库分发：
+输出 LCO（3 串）与 LTO（16 串）参数，使用仓库自带的公开示例阈值表：
 
 ```bash
-python -m bms_agent --cells 16 --chemistry LTO --private-table private/chemistry_full.json --explain
+python -m bms_agent --cells 3 --chemistry LCO --threshold-table examples/public_sample_thresholds.json
+python -m bms_agent --cells 16 --chemistry LTO --threshold-table examples/public_sample_thresholds.json
 ```
+
+三个案例都可在不依赖任何私有文件的情况下复现。若需接入自有阈值表，用 `--threshold-table` 指向自己的 JSON 文件，结构与 `examples/public_sample_thresholds.json` 中的 `models` 数组一致；文件不存在时命令直接报错并返回退出码 2，不使用猜测值替代。
 
 各测试案例的具体运行命令、实测版本与预期结果见 `tests/README.md`。
 

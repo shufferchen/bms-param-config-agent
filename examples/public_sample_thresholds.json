@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "title": "公开示例阈值表",
+    "purpose": "让 NMC、LCO、LTO 三个案例在只拿到公开仓库的情况下都能跑通；本文件可随仓库自由分发。",
+    "data_status": "示例数据，不是公司内部阈值表，也不代表任何量产 BMS 的整定值。",
+    "sources": "按公开电芯规格书的典型参数与常用保护设置整理：钴酸锂单节 3.7 V / 充电截止 4.20 V / 放电截止 3.0 V；钛酸锂单节标称 2.4 V / 充电截止 2.75 V / 放电截止 1.5 V / 工作温度 -40~55 ℃。",
+    "note": "若需接入自有阈值表，另用 --threshold-table 指向自己的 JSON 文件即可，结构与 models 数组一致。"
+  },
+  "models": [
+    {
+      "code": "LCO",
+      "nominal_mv": 3700,
+      "full_mv": 4200,
+      "discharge_end_mv": 3000,
+      "ov": 4300,
+      "ov_release": 4150,
+      "uv": 2750,
+      "uv_release": 3000,
+      "otc": 45,
+      "otd": 60,
+      "utc": 0,
+      "utd": -20,
+      "balance_start": 4150
+    },
+    {
+      "code": "LTO",
+      "nominal_mv": 2400,
+      "full_mv": 2750,
+      "discharge_end_mv": 1500,
+      "ov": 2800,
+      "ov_release": 2650,
+      "uv": 1600,
+      "uv_release": 1800,
+      "otc": 55,
+      "otd": 55,
+      "utc": -20,
+      "utd": -40,
+      "balance_start": 2300
+    }
+  ]
+}

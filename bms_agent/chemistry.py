@@ -1,7 +1,9 @@
 """化学体系保护阈值模型。
 
-公开范围仅包含赛事使用的 NMC（三元锂）一行。完整多体系表属于私有资产，
-不随本仓库公开；其它体系通过运行时读取本地私有 JSON 加载，数值不写入公开代码。
+公开仓库内置 NMC（三元锂）一行阈值；LCO、LTO 两个案例所用的示例阈值放在
+examples/public_sample_thresholds.json，可随仓库分发，仅用于跑通流程。
+公司内部的完整多体系表属于私有资产，不随本仓库公开，需要时通过运行时读取
+本地 JSON 加载（--threshold-table），数值不写入公开代码。
 阈值单位：电压 mV，温度摄氏度。
 
 字段含义：
@@ -85,32 +87,34 @@ _DISPLAY_NAMES = {
 
 
 def get_thresholds(code: str = "NMC") -> ChemistryThresholds:
-    """按代码名返回阈值；公开模块仅内置 NMC。
+    """按代码名返回阈值；公开模块内置 NMC。
 
     支持别名 B-3.7V，由用户确认指向 NMC（三元锂）。
+    其它体系请用 load_thresholds_from_table 指定阈值表路径。
     """
     normalized = code.upper().replace(" ", "")
     normalized = ALIASES.get(normalized, normalized)
     if normalized == "NMC":
         return NMC_THRESHOLDS
-    raise ValueError(f"公开模块未内置该体系，请使用 load_private_thresholds: {code}")
+    raise ValueError(f"公开模块未内置该体系，请使用 --threshold-table 指定阈值表: {code}")
 
 
-def load_private_thresholds(
+def load_thresholds_from_table(
     code: str,
-    path: str = "private/chemistry_full.json",
+    path: str,
 ) -> ChemistryThresholds:
-    """从本地私有表加载阈值；数值不写入公开代码，也不进公开仓库。
+    """从 JSON 阈值表加载指定体系。
 
-    path 为相对仓库根目录的路径。私有表缺失时抛出 FileNotFoundError，
-    调用方应明确处理，不得用猜测值替代。
+    path 既可指向公开示例表 examples/public_sample_thresholds.json，
+    也可指向本地私有表；数值不写入公开代码。
+    表不存在时抛出 FileNotFoundError，调用方应明确报错，不得用猜测值替代。
     """
     import json
     from pathlib import Path
 
     table_path = Path(path)
     if not table_path.is_file():
-        raise FileNotFoundError(f"私有阈值表不存在: {table_path}")
+        raise FileNotFoundError(f"阈值表不存在: {table_path}")
 
     with table_path.open("r", encoding="utf-8") as handle:
         data = json.load(handle)
@@ -135,4 +139,12 @@ def load_private_thresholds(
                 utd=int(row["utd"]),
                 balance_start=int(row["balance_start"]),
             )
-    raise ValueError(f"私有阈值表中未找到该体系: {code}")
+    raise ValueError(f"阈值表中未找到该体系: {code}")
+
+
+def load_private_thresholds(
+    code: str,
+    path: str = "private/chemistry_full.json",
+) -> ChemistryThresholds:
+    """兼容旧调用：从本地私有表加载阈值，内部等价于 load_thresholds_from_table。"""
+    return load_thresholds_from_table(code, path)

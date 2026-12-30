@@ -12,7 +12,7 @@
 
 **目标一，网表解析。** 已完成。助手通过嘉立创 EDA CLI 读取工程网表，提取器件位号、引脚号与网络名，并解析采样电阻、模拟前端、微控制器的连接关系。网表读取流程已在真实工程中验证：先激活原理图图页，再调用 getNetlist('JLCEDA')，成功取得完整网表。对应公开文件为 tools/netlist_probe.js 与 bms_agent/netlist.py，单元测试见 tests/test_netlist.py。
 
-**目标二，参数生成。** 已完成。输入串数与化学体系后，助手输出过压、欠压、过压恢复、欠压恢复、充放电温度、均衡启动共九项参数。每个参数都带 source 字段，标明数值来自哪条阈值规则。公开样例使用 NMC 三元锂体系，非内置体系通过本地私有表加载，数值不写入公开代码。对应文件为 bms_agent/params.py 与 bms_agent/chemistry.py，测试见 tests/test_params.py、test_chemistry.py、test_private_table.py。
+**目标二，参数生成。** 已完成。输入串数与化学体系后，助手输出过压、欠压、过压恢复、欠压恢复、充放电温度、均衡启动共九项参数。每个参数都带 source 字段，标明数值来自哪条阈值规则。公开样例使用 NMC 三元锂体系，LCO 与 LTO 通过仓库自带的公开示例阈值表 `examples/public_sample_thresholds.json` 加载；自有的完整多体系表通过 `--threshold-table` 在运行时读取本地 JSON，数值不写入公开代码。对应文件为 bms_agent/params.py 与 bms_agent/chemistry.py，测试见 tests/test_params.py、test_chemistry.py、test_private_table.py。
 
 **目标三，验证依据。** 已完成。助手调用 DeepSeek 为每项参数生成用途说明与验证方法，明确哪些参数需要结合采样链路实测复核。设计上把数值与解释分离：数值由本地模型计算，大模型只写解释文本，不产生也不修改数值，避免编造阈值。三个案例的完整记录见 tests/runs/ 目录。
 

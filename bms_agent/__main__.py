@@ -3,8 +3,9 @@
 支持两种模式：
 1. 仅输出参数：python -m bms_agent --cells 13
 2. 生成解释：python -m bms_agent --cells 13 --explain
-
-私有体系需要额外传 --private-table 指向本地私有表，公开仓库不含该文件。
+3. 非内置体系：用 --threshold-table 指向阈值表，例如公开示例表
+   examples/public_sample_thresholds.json（LCO、LTO 两例），
+   或自己的本地私有表。公开仓库可零私有文件跑通三个案例。
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ import json
 import sys
 from pathlib import Path
 
-from .chemistry import get_thresholds, load_private_thresholds
+from .chemistry import get_thresholds, load_thresholds_from_table
 from .explain import generate_explanation
 from .llm import DeepSeekClient
 from .params import compute_chemistry_protection
@@ -28,9 +29,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--cells", type=int, required=True, help="电池串数")
     parser.add_argument("--chemistry", default="NMC", help="化学体系代码，默认 NMC")
     parser.add_argument(
+        "--threshold-table",
         "--private-table",
+        dest="threshold_table",
         default=None,
-        help="私有阈值表路径，仅非内置体系需要；该表不随公开仓库分发",
+        help="阈值表 JSON 路径，仅非内置体系需要；可用 examples/public_sample_thresholds.json 或本地私有表",
     )
     parser.add_argument("--explain", action="store_true", help="调用 DeepSeek 生成验证依据")
     parser.add_argument("--output", default=None, help="结果 JSON 输出路径")
@@ -38,12 +41,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def resolve_model(args: argparse.Namespace):
-    """按参数选择公开内置阈值或本地私有阈值。"""
-    if args.private_table:
-        path = Path(args.private_table)
-        if not path.is_file():
-            raise FileNotFoundError(f"私有阈值表不存在: {path}")
-        return load_private_thresholds(args.chemistry, str(path))
+    """按参数选择内置阈值或外部阈值表（公开示例表 / 本地私有表）。"""
+    if args.threshold_table:
+        return load_thresholds_from_table(args.chemistry, str(args.threshold_table))
     return get_thresholds(args.chemistry)
 
 

@@ -48,13 +48,13 @@
 
 ## 5. 数据边界说明
 
-- 公开仓库只内置 NMC（三元锂）一行阈值，用于赛事样例。
-- 其它化学体系的阈值与模型完整输出存于本地私有目录，不随仓库公开。
+- 公开仓库内置 NMC（三元锂）一行阈值，并在 `examples/public_sample_thresholds.json` 提供 LCO、LTO 的公开示例阈值，用于赛事样例复现。
+- 示例阈值按公开电芯规格典型值整理，与本地私有目录中的完整多体系表及模型完整输出不同，私有资产不随仓库公开。
 - 公开运行记录只含元数据与结果摘要，不含具体阈值数值。
 
 ## 6. 复现说明
 
 1. 安装依赖并克隆公开仓库。
-2. 设置环境变量 `DEEPSEEK_API_KEY`。
-3. NMC 案例可直接运行；LCO/LTO 案例需本地私有阈值表 `private/chemistry_full.json`，该文件不随仓库分发。
+2. 如需 `--explain`，设置环境变量 `DEEPSEEK_API_KEY`。
+3. NMC 案例可直接运行；LCO/LTO 案例通过 `--threshold-table examples/public_sample_thresholds.json` 加载公开示例阈值。三个案例均无需私有文件即可跑通。
 4. 各案例的模型输出均基于本地计算的阈值，模型只生成解释文本，不产生数值。
