@@ -55,6 +55,14 @@ python -m bms_agent --cells 3 --chemistry LCO --threshold-table examples/public_
 python -m bms_agent --cells 16 --chemistry LTO --threshold-table examples/public_sample_thresholds.json
 ```
 
+逐例预期结果（三条命令均输出 JSON，包含 9 项参数，每项带 `source` 字段说明数值来源）：
+
+| 案例 | 阈值来源 | 运行后应看到的结果 |
+|---|---|---|
+| NMC 13 串 | 内置 `bms_agent/chemistry.py` | `"chemistry": "NMC"`、`"cells": 13`、`over_voltage` 4.25 V、`under_voltage` 3.0 V、`balance_start` 4.15 V |
+| LCO 3 串 | `examples/public_sample_thresholds.json` | `"chemistry": "LCO"`、`"cells": 3`、`over_voltage` 4.3 V、`under_voltage` 2.75 V、`balance_start` 4.15 V |
+| LTO 16 串 | `examples/public_sample_thresholds.json` | `"chemistry": "LTO"`、`"cells": 16`、`over_voltage` 2.8 V、`under_voltage` 1.6 V、`balance_start` 2.3 V |
+
 其中 NMC 阈值内置于 `bms_agent/chemistry.py`，LCO 与 LTO 阈值来自仓库自带的公开示例表 `examples/public_sample_thresholds.json`。该表按公开电芯规格书的典型参数与常用保护设置整理，仅用于跑通流程，不是公司内部整定值，也不需要任何私有文件。
 
 追加 `--explain` 可调用 DeepSeek 生成验证依据，需设置环境变量 `DEEPSEEK_API_KEY`：
